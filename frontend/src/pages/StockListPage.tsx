@@ -14,15 +14,17 @@ export default function StockListPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let preklicano = false;
     const t = setTimeout(() => {
-      setLoading(true);
-      setError(null);
       api.stocks(query)
-        .then(setStocks)
-        .catch(e => setError(e.message))
-        .finally(() => setLoading(false));
+        .then(r => { if (!preklicano) setStocks(r); })
+        .catch(e => { if (!preklicano) setError(e.message); })
+        .finally(() => { if (!preklicano) setLoading(false); });
     }, 300);
-    return () => clearTimeout(t);
+    return () => {
+      preklicano = true;
+      clearTimeout(t);
+    };
   }, [query]);
 
   return (
@@ -57,7 +59,11 @@ export default function StockListPage() {
         type="search"
         placeholder="Išči po imenu ali tickerju …"
         value={query}
-        onChange={e => setQuery(e.target.value)}
+        onChange={e => {
+          setQuery(e.target.value);
+          setLoading(true);
+          setError(null);
+        }}
       />
 
       {error && <p className="stock-list__error">Napaka pri nalaganju: {error}</p>}
