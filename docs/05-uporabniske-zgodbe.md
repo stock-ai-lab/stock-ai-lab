@@ -22,7 +22,7 @@ Funkcionalnosti (F1–F15) so opisane v [02 – Funkcionalnosti in obseg](02-fun
 | US-11 | Javni katalog eksperimentov | F11 | razširitev | – |
 | US-13 | Upravljanje modelov in odobritev objave | F12 | razširitev | – |
 | US-14 | Večkratni zagoni (Monte Carlo) | F13 | razširitev | – |
-| US-15 | Izvoz rezultatov | F14 | razširitev | – |
+| US-15 | Izvoz rezultatov | F14 | razširitev | ✅ implementirano |
 
 ---
 
@@ -201,12 +201,12 @@ Kot raziskovalec želim isti eksperiment z istim modelom ponoviti večkrat, da v
 - Vsaka ponovitev se shrani kot ločen zagon z enako konfiguracijo.
 - Za vsak model so prikazani povprečje, najmanjša in največja vrednost donosa čez ponovitve.
 
-## US-15 – Izvoz rezultatov
+## US-15 – Izvoz rezultatov ✅
 **Funkcionalnost:** F14 | **Vloga:** Raziskovalec
 
 Kot raziskovalec želim izvoziti podatke eksperimenta v JSON ali CSV, da jih lahko analiziram v svojih orodjih.
 
 **Pogoji sprejemljivosti**
-- Na strani eksperimenta sta gumba „Izvozi JSON“ in „Izvozi CSV“.
+- Na strani končanega eksperimenta sta gumba „Izvozi JSON“ in „Izvozi CSV“, omogočena po nalaganju rezultatov.
 - Izvoz vsebuje parametre eksperimenta, odločitve, utemeljitve in metrike vseh modelov.
 - Datoteka je v UTF-8; šumniki (č, š, ž) se pravilno prikažejo.

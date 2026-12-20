@@ -27,7 +27,7 @@
 | F11 | Javni katalog eksperimentov | razširitev | – |
 | F12 | Upravljanje modelov in odobritev objave | razširitev | – |
 | F13 | Večkratni zagoni (Monte Carlo) | razširitev | – |
-| F14 | Izvoz rezultatov (JSON, CSV) | razširitev | – |
+| F14 | Izvoz rezultatov (JSON, CSV) | razširitev | ✅ |
 | F15 | Uvoz cenovnih serij prek administratorskega API-ja | razširitev | – |
 
 ### MVP
