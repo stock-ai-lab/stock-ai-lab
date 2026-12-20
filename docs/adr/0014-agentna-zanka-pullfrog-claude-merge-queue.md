@@ -73,6 +73,26 @@ omejitve poskusov; rdeč CI zavrne Claude).
   »auto-merge enabled« brez »added to merge queue«). Zato uvrstitev opravi GitHub App (`actions/create-github-app-token`),
   ki je dodatna identiteta s ključem, ki ga je treba varovati in občasno zamenjati.
 
+### Nastavitve zunaj repozitorija
+
+* GitHub App `stock-ai-lab-zanka` v organizaciji z najmanjšimi dovoljenji (`contents: write`,
+  `pull_requests: write`); uporablja jo samo job `merge-politika` za uvrstitev v Merge Queue.
+* Okolje `zanka` s pravilom veje `main` in skrivnostmi `CLAUDE_CODE_OAUTH_TOKEN`, `ZANKA_APP_ID`,
+  `ZANKA_APP_PRIVATE_KEY`; `CLAUDE_CODE_OAUTH_TOKEN` ni več skrivnost repozitorija.
+* GitHub na javnem repozitoriju privzeto blokira `pull_request_target` (zagon konča s `startup_failure`), zato je
+  dodana Actions policy, ki ta dogodek dovoli samo workflowu `claude-pregled.yml`.
+* Zaščita veje `main` z obveznimi preverjanji in Merge Queue (SQUASH, vsa preverjanja morajo biti zelena).
+
+### Preizkus zanke
+
+| Issue | Tip, velikost | PR | Izid |
+|---|---|---|---|
+| #24 | Bug, `size:small` | #27 | Claude odobril, App uvrstil v Merge Queue, samodejno združen |
+| #25 | Bug, `size:small` | #30 | Claude odobril, App uvrstil v Merge Queue, samodejno združen |
+| #26 | Feature, `size:large` | #31 | `needs-human`; MegaLinter ujel previsoko kompleksnost, Pullfrog popravil, združi človek |
+
+Opažanje: »Closes #n« v PR, ki ga združi Merge Queue, issueja ni zaprl (#24, #25); zapre ga človek.
+
 ## Prednosti in slabosti alternativ
 
 ### Pullfrog (GPT) + Claude v lastnem workflowu
