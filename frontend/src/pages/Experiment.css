@@ -136,6 +136,7 @@ a.exp__chip { padding-right: 12px; }
 
 /* zagon in rezultati */
 .exp__actions { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.exp__export { white-space: nowrap; }
 .exp__num { text-align: right; white-space: nowrap; }
 th.exp__num { text-align: right; }
 .exp__up { color: var(--rast); font-weight: 600; }

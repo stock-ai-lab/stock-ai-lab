@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
+import AkcijeEksperimenta from '../components/AkcijeEksperimenta';
 import RezultatiEksperimenta from '../components/RezultatiEksperimenta';
 import { useAuth } from '../hooks/useAuth';
 import type { Experiment, ExperimentResults } from '../types/types';
@@ -70,30 +71,13 @@ export default function ExperimentPage() {
   }
 
   const brezKljuca = me !== null && !me.imaKljuc;
-  const placljivi = exp.zagoni.filter(z => z.placljiv).length;
 
   return (
     <main className="exp">
       <h1>Eksperiment #{exp.id}</h1>
 
-      <div className="exp__actions">
-        <span className={`exp__status exp__status--${exp.status.toLowerCase()}`}>
-          {exp.status === 'V_TEKU' && <span className="exp__spinner" />}
-          {STATUS[exp.status]}
-        </span>
-
-        {exp.status === 'CAKA' && (
-          <button type="button" className="exp__run" onClick={zazeni} disabled={zaganjam || brezKljuca}>
-            {zaganjam ? 'Zaganjam …' : 'Zaženi eksperiment'}
-          </button>
-        )}
-        {exp.status === 'CAKA' && placljivi > 0 && (
-          <span className="exp__muted">{placljivi} plačljivi model(i) bodo porabili kredit na tvojem OpenRouter računu.</span>
-        )}
-        {exp.status === 'V_TEKU' && (
-          <span className="exp__muted">Modeli se kličejo eden za drugim, kar lahko traja nekaj minut. Stran se osvežuje sama.</span>
-        )}
-      </div>
+      <AkcijeEksperimenta exp={exp} rezultati={rezultati} zakljucen={zakljucen}
+        zaganjam={zaganjam} brezKljuca={brezKljuca} zazeni={zazeni} />
 
       {brezKljuca && exp.status === 'CAKA' && (
         <p className="exp__warning">
