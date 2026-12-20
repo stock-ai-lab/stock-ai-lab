@@ -1,27 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
+import AkcijeEksperimenta from '../components/AkcijeEksperimenta';
 import RezultatiEksperimenta from '../components/RezultatiEksperimenta';
 import { useAuth } from '../hooks/useAuth';
 import type { Experiment, ExperimentResults } from '../types/types';
 import { barva, eur, odstotek, zasluzekText } from '../utils/format';
 import { razvrstiPoDonosu } from '../utils/rezultati';
 import { STATUS } from '../utils/eksperimenti';
-import { zgradiCsv, zgradiJson } from '../utils/izvoz';
 import './Experiment.css';
 
 const OSVEZEVANJE_MS = 3000;
-
-function prenesiDatoteko(ime: string, vsebina: string, tip: string) {
-  const url = URL.createObjectURL(new Blob([vsebina], { type: tip }));
-  const povezava = document.createElement('a');
-  povezava.href = url;
-  povezava.download = ime;
-  document.body.appendChild(povezava);
-  povezava.click();
-  povezava.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
-}
 
 /** #67: podrobnosti eksperimenta, zagon in spremljanje statusa; po zaključku rezultati (US-08). */
 export default function ExperimentPage() {
@@ -82,48 +71,13 @@ export default function ExperimentPage() {
   }
 
   const brezKljuca = me !== null && !me.imaKljuc;
-  const placljivi = exp.zagoni.filter(z => z.placljiv).length;
-  const rezultatiZaIzvoz = zakljucen && rezultati?.eksperimentId === exp.id ? rezultati : null;
-
-  function izvozi(format: 'json' | 'csv') {
-    if (!exp || !rezultatiZaIzvoz) return;
-    const vsebina = format === 'json' ? zgradiJson(exp, rezultatiZaIzvoz) : zgradiCsv(exp, rezultatiZaIzvoz);
-    const tip = format === 'json' ? 'application/json;charset=utf-8' : 'text/csv;charset=utf-8';
-    prenesiDatoteko(`eksperiment-${exp.id}.${format}`, vsebina, tip);
-  }
 
   return (
     <main className="exp">
       <h1>Eksperiment #{exp.id}</h1>
 
-      <div className="exp__actions">
-        <span className={`exp__status exp__status--${exp.status.toLowerCase()}`}>
-          {exp.status === 'V_TEKU' && <span className="exp__spinner" />}
-          {STATUS[exp.status]}
-        </span>
-
-        {exp.status === 'CAKA' && (
-          <button type="button" className="exp__run" onClick={zazeni} disabled={zaganjam || brezKljuca}>
-            {zaganjam ? 'Zaganjam …' : 'Zaženi eksperiment'}
-          </button>
-        )}
-        {exp.status === 'CAKA' && placljivi > 0 && (
-          <span className="exp__muted">{placljivi} plačljivi model(i) bodo porabili kredit na tvojem OpenRouter računu.</span>
-        )}
-        {exp.status === 'V_TEKU' && (
-          <span className="exp__muted">Modeli se kličejo eden za drugim, kar lahko traja nekaj minut. Stran se osvežuje sama.</span>
-        )}
-        {zakljucen && (
-          <>
-            <button type="button" className="exp__export" disabled={!rezultatiZaIzvoz} onClick={() => izvozi('json')}>
-              Izvozi JSON
-            </button>
-            <button type="button" className="exp__export" disabled={!rezultatiZaIzvoz} onClick={() => izvozi('csv')}>
-              Izvozi CSV
-            </button>
-          </>
-        )}
-      </div>
+      <AkcijeEksperimenta exp={exp} rezultati={rezultati} zakljucen={zakljucen}
+        zaganjam={zaganjam} brezKljuca={brezKljuca} zazeni={zazeni} />
 
       {brezKljuca && exp.status === 'CAKA' && (
         <p className="exp__warning">
